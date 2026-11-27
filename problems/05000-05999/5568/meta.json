@@ -1,0 +1,24 @@
+{
+  "key": "5568",
+  "problemId": 5568,
+  "subId": "",
+  "title": "카드 놓기",
+  "level": 7,
+  "tags": [
+    "backtrack",
+    "brute",
+    "ds",
+    "hashset",
+    "set"
+  ],
+  "judges": [
+    {
+      "oj": "boj",
+      "id": "5568",
+      "url": "https://www.acmicpc.net/problem/5568"
+    }
+  ],
+  "timeLimitSec": 1.0,
+  "memoryLimitMb": 256,
+  "status": "solved"
+}
