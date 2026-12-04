@@ -13,6 +13,7 @@ from rich.table import Table
 
 from solve.api import MAX_RETRIES, ApiError, SolvedAcClient
 from solve.config import ConfigError, find_repo_root, load_credentials
+from solve.diff import MAX_DIFF_LINES, diff_outputs, first_difference, render_diff
 from solve.editor import EditorError, open_in_editor, should_open
 from solve.langs import LANGUAGES, Language, UnknownLanguageError, parse_languages
 from solve.layout import (
@@ -46,7 +47,8 @@ STATUS_STYLE = {
     MappingStatus.MISSING: "red",
 }
 VERDICT_STYLE = {Verdict.AC: "green", Verdict.WA: "red", Verdict.TLE: "yellow", Verdict.RTE: "magenta"}
-DIFF_PREVIEW_CHARS = 500
+STDERR_PREVIEW_CHARS = 500
+STDERR_TAIL_LINES = 10
 EXPECTED_ERRORS = (ConfigError, ApiError, ProblemNotFoundError, ResolveError, UnknownLanguageError)
 
 
@@ -209,16 +211,36 @@ def new(
             console.print(f"[yellow]경고:[/yellow] {error}")
 
 
+def _show_diff(result: CaseResult, verbose: bool) -> None:
+    lines = diff_outputs(result.expected, result.actual)
+    if not lines:
+        return
+    note = " (출력 없음)" if not result.actual.strip() else ""
+    console.print(
+        f"[dim]    {first_difference(lines)}번째 줄부터 다름{note} · [red]- 기대[/red]  [green]+ 출력[/green][/dim]"
+    )
+    console.print(render_diff(lines, max_lines=None if verbose else MAX_DIFF_LINES), highlight=False)
+
+
 def _show_result(result: CaseResult, verbose: bool) -> None:
     style = VERDICT_STYLE[result.verdict]
     console.print(f"  #{result.name:<3} [{style}]{result.verdict.value:<3}[/{style}] {result.elapsed:.2f}s")
-    if result.verdict is Verdict.AC or not verbose:
+    if result.verdict is Verdict.AC:
         return
     if result.verdict is Verdict.WA:
-        console.print(f"[dim]    기대:[/dim]\n{result.expected[:DIFF_PREVIEW_CHARS]}")
-        console.print(f"[dim]    출력:[/dim]\n{result.actual[:DIFF_PREVIEW_CHARS]}")
-    if result.stderr.strip():
-        console.print(f"[dim]    stderr:[/dim]\n{result.stderr[-DIFF_PREVIEW_CHARS:]}")
+        _show_diff(result, verbose)
+    # RTE는 stderr가 가장 중요한 단서라서 -v 없이도 마지막 몇 줄을 보여 줍니다.
+    if result.verdict is Verdict.RTE or verbose:
+        _show_stderr(result.stderr, verbose)
+
+
+def _show_stderr(stderr: str, full: bool) -> None:
+    if not stderr.strip():
+        return
+    tail = "\n".join(stderr.rstrip().splitlines()[-STDERR_TAIL_LINES:])
+    preview = stderr[-STDERR_PREVIEW_CHARS:] if full else tail
+    console.print("[dim]    stderr:[/dim]")
+    console.print(preview, markup=False, highlight=False)
 
 
 def _languages_in(directory: Path) -> tuple[Language, ...]:
@@ -271,7 +293,7 @@ def test(
     ident: Annotated[str | None, typer.Argument(help="solved.ac 키(1000, 19917b) 또는 BOJ 번호")] = None,
     lang: Annotated[str | None, typer.Option("--lang", "-l", help="이 언어만 테스트 (기본: 모든 언어)")] = None,
     run_all: Annotated[bool, typer.Option("--all", help="모든 문제를 테스트하고 실패한 것만 표시")] = False,
-    verbose: Annotated[bool, typer.Option("--verbose", "-v", help="틀린 케이스의 기대·실제 출력 표시")] = False,
+    verbose: Annotated[bool, typer.Option("--verbose", "-v", help="diff 전체와 stderr 표시")] = False,
 ) -> None:
     """tests/의 모든 케이스를 실행해 결과를 비교합니다."""
     try:
