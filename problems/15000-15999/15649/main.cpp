@@ -4,6 +4,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <iostream>
+#include <vector>
 #include <print>
 
 using i8 = std::int8_t;
@@ -29,14 +30,35 @@ void solution()
     i32 n, m;
     cin >> n >> m;
 
+    vector<bool> used(n);
+    vector<i32> pick(m);
+
     auto go = [&](this auto&& self, i32 pos) -> void
     {
-
+        // 모든 수열을 고른 경우
+        if (pos == m)
+        {
+            for (i32 value : pick)
+            {
+                std::print("{} ", value);
+            }
+            std::println();
+            return;
+        }
+        for (i32 i = 0; i < n; ++i)
+        {
+            if (used[i])
+            {
+                continue;
+            }
+            used[i] = true;
+            pick[pos] = i + 1;
+            self(pos + 1);
+            used[i] = false;
+        }
     };
 
     go(0);
-
-    // code here
 }
 
 int main()
