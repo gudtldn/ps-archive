@@ -7,14 +7,22 @@
 
 ## 사용법
 
-`.env`에 `SOLVEDAC_CLIENT_ID`, `SOLVEDAC_CLIENT_SECRET`을 넣고 `uv run --project tools/solve solve <명령>`으로 실행합니다.
-(`uv tool install -e tools/solve`로 설치하면 `solve`만으로 실행)
+`.env`에 `SOLVEDAC_CLIENT_ID`, `SOLVEDAC_CLIENT_SECRET`을 넣고, 저장소 루트의 `.venv`에 `solve`를 설치해서 씁니다.
+editable 설치라 `tools/solve`를 고치면 다시 설치하지 않아도 바로 반영됩니다.
+
+```powershell
+uv venv --prompt ps-archive                                           # 처음 한 번
+uv pip install -e tools/solve --group tools/solve/pyproject.toml:dev  # 처음 한 번 (의존성이 바뀌면 다시)
+.\.venv\Scripts\Activate.ps1                                          # Git Bash: source .venv/Scripts/activate
+```
+
+`solve`는 전역에 설치하지 않으므로 venv를 활성화한 셸에서만 실행됩니다.
 
 ```sh
 solve new 1000            # 문제 폴더·예제·시작 코드 만들기 (언어는 목록에서 고르고, 에디터로 바로 엶. 끄려면 -E)
 solve new 1000 -l py,rs   # 언어를 바로 지정 (python/py, rust/rs, cpp/c++, kotlin/kt, asm)
 solve test 1000           # 폴더에 있는 모든 언어로 tests/ 실행
-solve test 1000 -l rs -v  # 한 언어만, 틀리면 기대·실제 출력 표시
+solve test 1000 -l rs -v  # 한 언어만, 생략 없는 diff와 stderr까지 표시 (WA diff·RTE 원인은 기본으로 표시)
 solve test --all          # 전체 문제 테스트, 실패만 표시
 solve done 1000           # 상태를 solved로
 solve sync                # solved.ac에서 티어·태그 갱신 + README 다시 만들기
