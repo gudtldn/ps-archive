@@ -38,6 +38,8 @@ class CaseResult:
     expected: str
     actual: str
     stderr: str
+    # TLE처럼 프로세스가 끝나지 않았으면 None입니다.
+    exit_code: int | None = None
 
 
 def normalize_output(text: str) -> str:
@@ -101,7 +103,7 @@ def run_case(command: list[str], name: str, input_text: str, expected: str, time
         verdict = Verdict.AC
     else:
         verdict = Verdict.WA
-    return CaseResult(name, verdict, elapsed, expected, stdout, stderr)
+    return CaseResult(name, verdict, elapsed, expected, stdout, stderr, result.returncode)
 
 
 def run_tests(repo_root: Path, directory: Path, lang: Language, time_limit_sec: float | None) -> list[CaseResult]:

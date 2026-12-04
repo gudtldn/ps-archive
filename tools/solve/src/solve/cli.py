@@ -15,6 +15,7 @@ from solve.api import MAX_RETRIES, ApiError, SolvedAcClient
 from solve.config import ConfigError, find_repo_root, load_credentials
 from solve.diff import MAX_DIFF_LINES, diff_outputs, first_difference, render_diff
 from solve.editor import EditorError, open_in_editor, should_open
+from solve.exitcode import describe_exit
 from solve.langs import LANGUAGES, Language, UnknownLanguageError, parse_languages
 from solve.layout import (
     STATUS_SOLVED,
@@ -227,6 +228,8 @@ def _show_result(result: CaseResult, verbose: bool) -> None:
     console.print(f"  #{result.name:<3} [{style}]{result.verdict.value:<3}[/{style}] {result.elapsed:.2f}s")
     if result.verdict is Verdict.AC:
         return
+    if result.verdict is Verdict.RTE and result.exit_code is not None:
+        console.print(f"    원인: {describe_exit(result.exit_code)}", style="magenta", markup=False, highlight=False)
     if result.verdict is Verdict.WA:
         _show_diff(result, verbose)
     # RTE는 stderr가 가장 중요한 단서라서 -v 없이도 마지막 몇 줄을 보여 줍니다.

@@ -25,6 +25,16 @@ def test_rte_with_verbose_shows_more_stderr(capsys: pytest.CaptureFixture[str]) 
     assert "frame 0" in capsys.readouterr().out
 
 
+def test_rte_shows_exit_reason(capsys: pytest.CaptureFixture[str]) -> None:
+    crashed = CaseResult("1", Verdict.RTE, 0.01, "1", "", "", exit_code=0xC00000FD)
+
+    _show_result(crashed, verbose=False)
+
+    out = capsys.readouterr().out
+    assert "원인:" in out
+    assert "스택 오버플로" in out
+
+
 def test_wa_hides_stderr_without_verbose(capsys: pytest.CaptureFixture[str]) -> None:
     _show_result(result(Verdict.WA), verbose=False)
 
