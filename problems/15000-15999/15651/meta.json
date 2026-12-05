@@ -1,0 +1,20 @@
+{
+  "key": "15651",
+  "problemId": 15651,
+  "subId": "",
+  "title": "N과 M (3)",
+  "level": 8,
+  "tags": [
+    "backtrack"
+  ],
+  "judges": [
+    {
+      "oj": "boj",
+      "id": "15651",
+      "url": "https://www.acmicpc.net/problem/15651"
+    }
+  ],
+  "timeLimitSec": 1.0,
+  "memoryLimitMb": 512,
+  "status": "solved"
+}

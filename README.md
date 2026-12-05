@@ -39,14 +39,14 @@ solve resolve 28955       # BOJ 번호가 solved.ac에서 몇 번인지 확인
 
 ## 통계
 
-전체 135문제 · 해결 132 · 푸는 중 3
+전체 136문제 · 해결 133 · 푸는 중 3
 
-언어: py 75 · rs 62 · cpp 43 · asm 3 · kt 1
+언어: py 75 · rs 62 · cpp 44 · asm 3 · kt 1
 
 | 티어 | 문제 수 |
 | --- | ---: |
 | Bronze | 62 |
-| Silver | 46 |
+| Silver | 47 |
 | Gold | 25 |
 | Platinum | 2 |
 
