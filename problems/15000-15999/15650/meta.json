@@ -16,5 +16,5 @@
   ],
   "timeLimitSec": 1.0,
   "memoryLimitMb": 512,
-  "status": "solving"
+  "status": "solved"
 }
