@@ -119,6 +119,7 @@
 | [15649](https://www.acmicpc.net/problem/15649) | [N과 M (1)](15000-15999/15649) | <img src="https://static.solved.ac/tier_small/8.svg" alt="Silver III" height="16"> | 백트래킹 | [cpp](15000-15999/15649/main.cpp) | ✅ |
 | [15650](https://www.acmicpc.net/problem/15650) | [N과 M (2)](15000-15999/15650) | <img src="https://static.solved.ac/tier_small/8.svg" alt="Silver III" height="16"> | 백트래킹 | [cpp](15000-15999/15650/main.cpp) | ✅ |
 | [15651](https://www.acmicpc.net/problem/15651) | [N과 M (3)](15000-15999/15651) | <img src="https://static.solved.ac/tier_small/8.svg" alt="Silver III" height="16"> | 백트래킹 | [cpp](15000-15999/15651/main.cpp) | ✅ |
+| [15652](https://www.acmicpc.net/problem/15652) | [N과 M (4)](15000-15999/15652) | <img src="https://static.solved.ac/tier_small/8.svg" alt="Silver III" height="16"> | 백트래킹 | [cpp](15000-15999/15652/main.cpp) | ✅ |
 | [15964](https://www.acmicpc.net/problem/15964) | [이상한 기호](15000-15999/15964) | <img src="https://static.solved.ac/tier_small/1.svg" alt="Bronze V" height="16"> | 사칙연산, 구현, 수학 | [py](15000-15999/15964/main.py) | ✅ |
 | [16120](https://www.acmicpc.net/problem/16120) | [PPAP](16000-16999/16120) | <img src="https://static.solved.ac/tier_small/12.svg" alt="Gold IV" height="16"> | 자료 구조, 스택, 문자열 | [rs](16000-16999/16120/main.rs) | ✅ |
 | [16563](https://www.acmicpc.net/problem/16563) | [어려운 소인수분해](16000-16999/16563) | <img src="https://static.solved.ac/tier_small/12.svg" alt="Gold IV" height="16"> | 수학, 정수론, 소인수분해, 에라토스테네스의 체, 소수 판정 | [py](16000-16999/16563/main.py) [rs](16000-16999/16563/main.rs) | ✅ |
