@@ -1,0 +1,21 @@
+{
+  "key": "1182",
+  "problemId": 1182,
+  "subId": "",
+  "title": "부분수열의 합",
+  "level": 9,
+  "tags": [
+    "backtrack",
+    "brute"
+  ],
+  "judges": [
+    {
+      "oj": "boj",
+      "id": "1182",
+      "url": "https://www.acmicpc.net/problem/1182"
+    }
+  ],
+  "timeLimitSec": 2.0,
+  "memoryLimitMb": 256,
+  "status": "solved"
+}
